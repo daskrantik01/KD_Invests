@@ -1,0 +1,82 @@
+# Copy to portfolio.toml and make every number your own. portfolio.toml is
+# git-ignored so your ideas and limits stay off GitHub.
+
+[portfolio]
+starting_cash = 150000
+benchmark = "NIFTYBEES.NS"      # NIFTY 50 ETF: an investable stand-in for NIFTY 50 TRI
+database = "data/ledger.db"     # relative to this file
+
+# Hard limits. Every order, yours or the model's, is rejected if it breaks one.
+[risk]
+max_position_pct = 20           # largest single holding, % of portfolio value
+max_order_value = 30000         # largest single buy, in rupees
+min_cash_pct = 5                # cash that must remain after any buy
+max_positions = 8
+min_holding_days = 21           # no selling shares held for less than this...
+stop_loss_pct = 15              # ...unless the position is down this much from average cost
+max_drawdown_pct = 20           # no new buys while the portfolio is this far below its peak
+max_orders_per_run = 4
+
+# Once a holding worth at least min_position_value has gained trigger_pct,
+# sell about the profit amount. The next trigger is measured from that sale price.
+[profit_booking]
+min_position_value = 10000
+trigger_pct = 5
+
+# Estimated charges for Zerodha equity delivery. Check them against a contract note.
+[costs]
+buy_pct = 0.12                  # STT, stamp duty, exchange and SEBI fees, GST
+sell_pct = 0.105
+sell_flat = 15.93               # depository charge per stock sold per day
+
+[execution]
+price_source = "yahoo"          # "kite" uses Kite quotes (needs the paid Kite Connect plan)
+limit_offset_pct = 0.3          # limit price is this far through the last price
+max_quote_age_minutes = 15      # live orders are skipped when the last price is older
+fill_timeout_seconds = 60       # unfilled live orders are cancelled after this
+
+[optimizer]
+target_return_pct = 15          # minimum expected annual return of the invested money
+lookback_days = 365             # price history used to estimate risk
+
+[agent]
+base_url = "http://localhost:11434/v1"   # any OpenAI-compatible endpoint; this one is local Ollama
+model = "qwen3:4b"
+auto_approve = false            # true lets the agent place live orders without asking you
+guidelines = """
+Hold shares for months, not days. Prefer adding to ideas that are below their target weight.
+Keep some cash for new ideas. Do not chase a stock that has already run up sharply this month.
+"""
+
+# Your ideas. The agent may buy only these symbols. expected_return_pct is your
+# own view of the next year's return; without it the optimiser falls back to the
+# past year's average, which is a weak guide.
+[[ideas]]
+symbol = "RELIANCE"
+thesis = "Example only: replace with your own reasoning."
+expected_return_pct = 14
+
+[[ideas]]
+symbol = "INFY"
+thesis = "Example only: replace with your own reasoning."
+expected_return_pct = 12
+
+[[ideas]]
+symbol = "HDFCBANK"
+thesis = "Example only: replace with your own reasoning."
+expected_return_pct = 15
+
+[[ideas]]
+symbol = "ITC"
+thesis = "Example only: replace with your own reasoning."
+expected_return_pct = 11
+
+[[ideas]]
+symbol = "LT"
+thesis = "Example only: replace with your own reasoning."
+expected_return_pct = 18
+
+[[ideas]]
+symbol = "SUNPHARMA"
+thesis = "Example only: replace with your own reasoning."
+expected_return_pct = 16
