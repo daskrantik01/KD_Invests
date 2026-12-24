@@ -11,6 +11,9 @@ Tools for running your own equity portfolio on NSE through Zerodha Kite:
 Nothing here is investment advice, and no setting makes a strategy profitable.
 Run on paper first.
 
+For the independent NSE/BSE company scanner and Excel exports, see
+[RESEARCH.md](RESEARCH.md).
+
 ## Setup
 
 Requires Python 3.11 or later.
